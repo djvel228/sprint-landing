@@ -660,7 +660,7 @@ h2 {
 .draft-gift-tag { color: var(--accent) !important; }
 .draft-extra { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5; }
 .demo-video { margin-top: 28px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border, rgba(255,255,255,0.08)); background: #000; }
-.demo-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.demo-video video { display: block; width: 100%; height: auto; }
 .demo-video-todo { margin-top: 28px; aspect-ratio: 16 / 9; border-radius: var(--radius); border: 1px dashed rgba(250,204,21,0.6); display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; }
 </style>
 </head>
@@ -821,6 +821,7 @@ h2 {
       <div class="skill-card fade-up"><h3>Без лимита аккаунтов</h3><p>Сколько аккаунтов вести, решаешь ты. Ограничение одно: мощность твоего компьютера</p></div>
       <div class="skill-card fade-up"><h3>Windows и&nbsp;Mac</h3><p>Работает на&nbsp;Windows. На&nbsp;Mac через арендованный Windows-сервер, мы сами так работаем</p></div>
     </div>
+    <div class="demo-video fade-up"><video src="img/software-demo.mp4" poster="img/software-demo.jpg" width="1280" height="896" muted loop playsinline preload="none"></video></div>
   </div>
 </section>
 
@@ -981,7 +982,7 @@ h2 {
       <div class="faq-item fade-up"><button class="faq-q" onclick="toggleFaq(this)">Что после первых 30&nbsp;дней?<span class="plus">+</span></button><div class="faq-a"><p>Подписка продолжается за&nbsp;$150/мес вместо $250: эта цена закрепляется за&nbsp;тобой. Наработки и&nbsp;записи созвонов остаются у&nbsp;тебя.</p></div></div>
       <div class="faq-item fade-up"><button class="faq-q" onclick="toggleFaq(this)">Можно взять только софт, без обучения?<span class="plus">+</span></button><div class="faq-a"><p>Да. Без обучения и&nbsp;закрытой группы софт стоит: <strong>только X&nbsp;– $150/мес, 2&nbsp;платформы&nbsp;– $200/мес, все 3&nbsp;– $250/мес</strong>. С&nbsp;подключением за&nbsp;$300 ты получаешь все платформы, обучение в&nbsp;подарок и&nbsp;дальше $150/мес за&nbsp;все три.</p></div></div>
       <div class="faq-item fade-up"><button class="faq-q" onclick="toggleFaq(this)">Сколько аккаунтов можно вести в&nbsp;софте?<span class="plus">+</span></button><div class="faq-a"><p>Лимита нет. Всё упирается только в&nbsp;мощность компьютера, на&nbsp;котором работает софт.</p></div></div>
-      <div class="faq-item fade-up"><button class="faq-q" onclick="toggleFaq(this)">Как оплатить?<span class="plus">+</span></button><div class="faq-a"><p>Напиши в&nbsp;Telegram <a href="https://t.me/alexeev777" target="_blank" rel="noopener" style="color:var(--accent)">@alexeev777</a>, оплата в&nbsp;личке.</p></div></div>
+      <div class="faq-item fade-up"><button class="faq-q" onclick="toggleFaq(this)">Как оплатить?<span class="plus">+</span></button><div class="faq-a"><p>Напиши в&nbsp;Telegram <a href="https://t.me/alexeevonlyy_ass" target="_blank" rel="noopener" style="color:var(--accent)">@alexeevonlyy_ass</a>, оплата в&nbsp;личке.</p></div></div>
       <div class="faq-item fade-up"><button class="faq-q" onclick="toggleFaq(this)">Есть ли гарантия результата?<span class="plus">+</span></button><div class="faq-a"><p>Честно: нет. Есть система, софт и&nbsp;разбор твоих цифр каждую неделю.</p></div></div>
     </div>
   </div>
@@ -1007,7 +1008,7 @@ const CONFIG = {
   // first-stream price, revealed after the stream
   streamPrice: 300,
   botLink: "https://t.me/bazaonlyfansbot?start=sprint",
-  dmLink: "https://t.me/alexeev777",
+  dmLink: "https://t.me/alexeevonlyy_ass",
   // SimilarWeb / Semrush, onlyfans.com: 305-400M visits/month
   monthlyVisits: 350000000,
   // share of visits referred by each network
@@ -1219,11 +1220,21 @@ function init() {
     btn.target = '_blank';
     btn.rel = 'noopener noreferrer';
   });
+  initDemoVideo();
   initBars();
   requestAnimationFrame(trafficFrame);
   initScrollAnimations();
   initSticky();
 
+}
+
+function initDemoVideo() {
+  const v = document.querySelector('.demo-video video');
+  if (!v) return;
+  if (!('IntersectionObserver' in window)) { v.preload = 'auto'; v.play().catch(() => {}); return; }
+  new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+  }), { rootMargin: '200px' }).observe(v);
 }
 
 function initDraftBar() {
